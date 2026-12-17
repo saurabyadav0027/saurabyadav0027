@@ -47,6 +47,20 @@
 
 <br />
 
+### Activity
+
+<p>
+  <img src="https://raw.githubusercontent.com/saurabyadav0027/saurabyadav0027/output/skyline.svg" width="100%" alt="My GitHub contributions for the last 12 months drawn as a 3D skyline, rebuilt every day by GitHub Actions." />
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saurabyadav0027/saurabyadav0027/output/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/saurabyadav0027/saurabyadav0027/output/snake-light.svg" />
+  <img src="https://raw.githubusercontent.com/saurabyadav0027/saurabyadav0027/output/snake-dark.svg" width="100%" alt="A snake eating the squares of my contribution graph." />
+</picture>
+
+<br />
+
 <p>
   <a href="https://www.linkedin.com/in/saurabkumar-yadav-b4067644a">
     <img src="assets/footer.svg" width="100%" alt="Open to web development internships: frontend, backend or full-stack. Reach me on LinkedIn." />

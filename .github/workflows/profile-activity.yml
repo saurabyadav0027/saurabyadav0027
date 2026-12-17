@@ -1,0 +1,51 @@
+# Rebuilds the activity graphics on the profile README from real contribution data.
+# Output goes to the `output` branch, so main's history stays clean.
+name: Profile activity
+
+on:
+  schedule:
+    - cron: "41 19 * * *" # every day, 01:11 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Draw contribution skyline
+        run: node .github/scripts/skyline.mjs --user "${{ github.repository_owner }}" --out dist/skyline.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Draw contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?color_snake=#ffb547&color_dots=#1a2330,#1f5c55,#2f9486,#5eead4,#ffb547
+            dist/snake-light.svg?color_snake=#e8912d&color_dots=#eef1f4,#b7ece3,#6fd3c3,#2a9d8f,#e8912d
+
+      - name: Publish to the output branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: Update activity graphics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
